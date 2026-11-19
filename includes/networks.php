@@ -19,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/** The rel value for links to other sites, whose profiles and posts this site doesn't endorse. */
+const TCSOC_EXTERNAL_REL = 'nofollow external noopener';
+
 /**
  * Returns the built-in network definitions, keyed by slug.
  *
@@ -32,18 +35,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  *                   where the mention handle is 'user@host' and the URL is host/@user.
  *  - internal     : (optional) true for the Blogosphere pseudo-network (local target).
  *
- * Third parties may add or modify networks via the `tcs_network_registry` filter.
+ * Third parties may add or modify networks via the `tcsoc_network_registry` filter.
  *
  * @since 1.0.0
  * @return array[] [ slug => definition ]
  */
-function tcs_get_network_registry(): array {
+function tcsoc_get_network_registry(): array {
     // Keyed by blog ID so any multisite caller that switch_to_blog()s between
     // sites within one request (the plugin's own uninstall.php iterates sites
     // this way, and third-party tooling may do the same) never gets served a
     // different site's cached/filtered registry.
     static $cache = array();
-    $blog_id = get_current_blog_id();
+    $blog_id      = get_current_blog_id();
     if ( isset( $cache[ $blog_id ] ) ) {
         return $cache[ $blog_id ];
     }
@@ -216,7 +219,7 @@ function tcs_get_network_registry(): array {
      * @since 1.0.0
      * @param array[] $registry [ slug => definition ]
      */
-    $registry = apply_filters( 'tcs_network_registry', $registry );
+    $registry = apply_filters( 'tcsoc_network_registry', $registry );
 
     // Hashtags are the primary feature, so group networks that support hashtags
     // above mention-only ones. The split is stable (PHP 7.4-safe), so the
@@ -232,7 +235,11 @@ function tcs_get_network_registry(): array {
     }
     $registry = $with_hashtag + $mention_only;
 
-    $cache[ $blog_id ] = $registry;
+    // Labels are translated: keep the result only once translations are loaded (init),
+    // so an earlier caller doesn't fix English labels for the rest of the request.
+    if ( did_action( 'init' ) ) {
+        $cache[ $blog_id ] = $registry;
+    }
 
     return $registry;
 }
@@ -244,8 +251,8 @@ function tcs_get_network_registry(): array {
  * @param string $slug Network slug (without the social_ prefix).
  * @return array|null
  */
-function tcs_get_network( string $slug ): ?array {
-    $registry = tcs_get_network_registry();
+function tcsoc_get_network( string $slug ): ?array {
+    $registry = tcsoc_get_network_registry();
     return $registry[ $slug ] ?? null;
 }
 
@@ -257,8 +264,8 @@ function tcs_get_network( string $slug ): ?array {
  * @param string $taxonomy Taxonomy slug.
  * @return bool
  */
-function tcs_network_supports( string $slug, string $taxonomy ): bool {
-    $def = tcs_get_network( $slug );
+function tcsoc_network_supports( string $slug, string $taxonomy ): bool {
+    $def = tcsoc_get_network( $slug );
     return $def && in_array( $taxonomy, (array) $def['supports'], true );
 }
 
@@ -268,7 +275,7 @@ function tcs_network_supports( string $slug, string $taxonomy ): bool {
  * @since 1.0.0
  * @return string[]
  */
-function tcs_taxonomies(): array {
+function tcsoc_taxonomies(): array {
     return array( 'hashtag', 'mention' );
 }
 
@@ -277,24 +284,25 @@ function tcs_taxonomies(): array {
  *
  * Prefers a bundled SVG at assets/icons/{slug}.svg (so brandless networks can use
  * a real mark in the front-end multilink panel and badges); falls back to the
- * network's Dashicon when no SVG is present. Bundled SVGs should be monochrome
- * (fill="currentColor") with a square viewBox so they match Dashicons inline —
- * see assets/icons/README.md.
+ * network's Dashicon when no SVG is present. Bundled SVGs are monochrome with a square
+ * viewBox, and the stylesheet fills them with currentColor, so they match Dashicons
+ * inline — see assets/icons/README.md.
  *
  * @since 1.0.0
  * @param string $slug        Network slug.
  * @param string $dashicon    Dashicons class to fall back to.
+ * @param string $color       Optional text color for the wrapper (the brand color).
  * @param string $extra_class Optional extra class on the wrapper.
  * @return string
  */
-function tcs_network_icon_html( string $slug, string $dashicon, string $color = '', string $extra_class = '' ): string {
-    $svg   = tcs_network_svg( $slug );
+function tcsoc_network_icon_html( string $slug, string $dashicon, string $color = '', string $extra_class = '' ): string {
+    $svg = tcsoc_network_svg( $slug );
     // The SVG fills with currentColor and Dashicons are font glyphs, so a wrapper
     // text color tints either. Front-end/editor pass the brand color; admin omits it.
     $style = '' !== $color ? ' style="color:' . esc_attr( $color ) . '"' : '';
 
     if ( '' !== $svg ) {
-        $class = trim( 'tcs-icon ' . $extra_class );
+        $class = trim( 'tcsoc-icon ' . $extra_class );
         // First-party bundled asset; output inline so it inherits currentColor.
         return '<span class="' . esc_attr( $class ) . '"' . $style . ' aria-hidden="true">' . $svg . '</span>';
     }
@@ -311,14 +319,29 @@ function tcs_network_icon_html( string $slug, string $dashicon, string $color = 
  * @since 1.0.0
  * @return array wp_kses() allowlist.
  */
-function tcs_allowed_html(): array {
+function tcsoc_allowed_html(): array {
     $allowed         = wp_kses_allowed_html( 'post' );
-    $allowed['svg']  = array( 'role' => true, 'viewbox' => true, 'xmlns' => true );
+    $allowed['svg']  = array(
+        'role' => true,
+        'viewbox' => true,
+        'xmlns' => true,
+    );
     $allowed['path'] = array( 'd' => true );
     foreach ( array( 'section', 'nav' ) as $tag ) {
         $allowed[ $tag ]['aria-label'] = true;
     }
     return $allowed;
+}
+
+/**
+ * The Dashicons class of a network definition, or the generic link icon.
+ *
+ * @since 1.0.0
+ * @param array $def Network definition from tcsoc_get_network().
+ * @return string
+ */
+function tcsoc_network_dashicon( array $def ): string {
+    return (string) ( $def['icon'] ?? 'dashicons-admin-links' );
 }
 
 /**
@@ -328,10 +351,14 @@ function tcs_allowed_html(): array {
  * @param string $slug Network slug.
  * @return string
  */
-function tcs_network_svg( string $slug ): string {
+function tcsoc_network_svg( string $slug ): string {
     static $cache = array();
     if ( ! array_key_exists( $slug, $cache ) ) {
-        $file           = TCS_PLUGIN_DIR . 'assets/icons/' . $slug . '.svg';
+        // Slugs can come from the tcsoc_network_registry filter: keep the path inside assets/icons/.
+        if ( ! preg_match( '/^[a-z0-9_-]+$/', $slug ) ) {
+            return '';
+        }
+        $file           = TCSOC_PLUGIN_DIR . 'assets/icons/' . $slug . '.svg';
         $cache[ $slug ] = is_readable( $file ) ? trim( (string) file_get_contents( $file ) ) : '';
     }
     return $cache[ $slug ];
@@ -347,7 +374,7 @@ function tcs_network_svg( string $slug ): string {
  * @param string $slug Network slug.
  * @return string
  */
-function tcs_network_color( string $slug ): string {
+function tcsoc_network_color( string $slug ): string {
     static $colors = array(
         'facebook'    => '#1877F2',
         'whatsapp'    => '#25D366',
@@ -392,8 +419,8 @@ function tcs_network_color( string $slug ): string {
  * @param string $taxonomy Taxonomy slug.
  * @return string|null
  */
-function tcs_build_network_url( string $slug, string $id, string $taxonomy ): ?string {
-    $def = tcs_get_network( $slug );
+function tcsoc_build_network_url( string $slug, string $id, string $taxonomy ): ?string {
+    $def = tcsoc_get_network( $slug );
     if ( ! $def || '' === $id || ! empty( $def['internal'] ) ) {
         return null;
     }
@@ -402,7 +429,8 @@ function tcs_build_network_url( string $slug, string $id, string $taxonomy ): ?s
         if ( empty( $def['hashtag_url'] ) ) {
             return null;
         }
-        return sprintf( $def['hashtag_url'], rawurlencode( $id ) );
+        // Term slugs of non-Latin hashtags are stored percent-encoded: decode before encoding once.
+        return sprintf( $def['hashtag_url'], rawurlencode( rawurldecode( $id ) ) );
     }
 
     if ( 'mention' === $taxonomy ) {
@@ -413,7 +441,8 @@ function tcs_build_network_url( string $slug, string $id, string $taxonomy ): ?s
                 return null; // Need both user and host.
             }
             list( $user, $host ) = explode( '@', $handle, 2 );
-            if ( '' === $user || '' === $host ) {
+            // The host goes into the URL as is, so it must look like a host name.
+            if ( '' === $user || ! preg_match( '/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?$/i', $host ) ) {
                 return null;
             }
             return 'https://' . $host . '/@' . rawurlencode( $user );

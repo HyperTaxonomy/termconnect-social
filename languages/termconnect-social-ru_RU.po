@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: termconnect-social 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 17:52-0500\n"
+"POT-Creation-Date: 2026-11-26 09:12-0500\n"
 "PO-Revision-Date: 2026-11-06 03:27-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -23,23 +23,24 @@ msgstr ""
 msgid "Settings"
 msgstr "Настройки"
 
-#: includes/admin.php:43 includes/admin.php:44 includes/admin.php:131
+#: includes/admin.php:43 includes/admin.php:44 includes/admin.php:135
+#: includes/merge.php:140
 msgid "TermConnect Social"
 msgstr "TermConnect Social"
 
-#: includes/admin.php:89 includes/admin.php:122
+#: includes/admin.php:89 includes/admin.php:126
 msgid "Permission denied."
 msgstr "Доступ запрещён."
 
-#: includes/admin.php:134
+#: includes/admin.php:138
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
-#: includes/admin.php:138
+#: includes/admin.php:142
 msgid "TermConnect is required and does not appear to be active."
 msgstr "Требуется TermConnect, но, по-видимому, он не активен."
 
-#: includes/admin.php:142
+#: includes/admin.php:146
 msgid ""
 "Enable the networks you want offered in the editor and shown on your posts, "
 "and drag to set their order. Hashtags and mentions are added to posts "
@@ -50,77 +51,73 @@ msgstr ""
 "перетаскивания. Отформатированные хештеги и упоминания ассоциируются с "
 "записями автоматически при их обнаружении в тексте."
 
-#: includes/admin.php:148 includes/term-columns.php:88
+#: includes/admin.php:152 includes/term-columns.php:88
 msgid "Networks"
 msgstr "Социальные сети"
 
-#: includes/admin.php:158 includes/taxonomies.php:47 includes/taxonomies.php:49
+#: includes/admin.php:162 includes/taxonomies.php:47 includes/taxonomies.php:49
 msgid "Hashtags"
 msgstr "Хештеги"
 
-#: includes/admin.php:161 includes/taxonomies.php:73 includes/taxonomies.php:75
+#: includes/admin.php:165 includes/taxonomies.php:73 includes/taxonomies.php:75
 msgid "Mentions"
 msgstr "Упоминания"
 
-#: includes/admin.php:165
+#: includes/admin.php:169
 msgid "Drag to reorder"
 msgstr "Перетащите для изменения порядка"
 
-#: includes/admin.php:176
+#: includes/admin.php:180
 msgid "peer aggregation (no external link)"
 msgstr "агрегация со сторонних сайтов (без внешней ссылки)"
 
-#: includes/admin.php:184
+#: includes/admin.php:188
 msgid "Display"
 msgstr "Отображение"
 
-#: includes/admin.php:187 includes/networks.php:56
+#: includes/admin.php:191 includes/networks.php:56
 msgid "Blogosphere"
 msgstr "Блогосфера"
 
-#: includes/admin.php:191
+#: includes/admin.php:195
 msgid "Automatically append the Blogosphere section to hashtag archives."
 msgstr "Автоматически добавлять раздел «Блогосфера» к архивам хештегов."
 
-#: includes/admin.php:194
+#: includes/admin.php:198
 msgid ""
-"When off, place it manually with the [social_blogosphere] shortcode "
+"When off, place it manually with the [tcsoc_blogosphere] shortcode "
 "(recommended for block themes). Requires the Blogosphere network to be "
 "enabled above and WordPress peer sites configured in TermConnect."
 msgstr ""
-"Когда отключено, размещайте его вручную с помощью шорткода "
-"[social_blogosphere] (рекомендуется для блочных тем). Требует, чтобы "
-"«Блогосфера» была включена выше, а сторонние сайты WordPress были настроены "
-"в TermConnect."
 
-#: includes/admin.php:199
+#: includes/admin.php:203
 msgid "Tokens with no enabled links"
 msgstr "Встречающиеся в тексте хештеги/упоминания без включённых ссылок"
 
-#: includes/admin.php:201
+#: includes/admin.php:205
 msgid "Link to the local archive"
 msgstr "Ссылаться на локальный архив"
 
-#: includes/admin.php:202
+#: includes/admin.php:206
 msgid "Render as plain text (no link)"
 msgstr "Отображать как обычный текст (без ссылки)"
 
-#: includes/admin.php:203
+#: includes/admin.php:207
 msgid ""
 "Applies to both hashtags and mentions whose networks resolve to no links."
 msgstr ""
 "Применяется как к хештегам, так и к упоминаниям без включённых ссылок на "
 "социальные сети."
 
-#: includes/admin.php:208
+#: includes/admin.php:212
 msgid "Uninstall"
 msgstr "Удаление"
 
-#: includes/admin.php:211
+#: includes/admin.php:215
 msgid "Delete data on uninstall"
 msgstr "Очистка данных при удалении"
 
-#: includes/admin.php:215
+#: includes/admin.php:219
 msgid ""
 "Delete mention handles and their links to local users when the plugin is "
 "deleted."
@@ -128,7 +125,7 @@ msgstr ""
 "Очистить имена пользователей в социальных сетях, указанные для упоминаний, и "
 "связи упоминаний с локальными пользователями при удалении плагина."
 
-#: includes/admin.php:218
+#: includes/admin.php:222
 msgid ""
 "When off, they are kept if you reinstall. Hashtag and mention terms are kept "
 "either way, and other settings are always removed."
@@ -137,24 +134,25 @@ msgstr ""
 "упоминаний сохраняются в любом случае, а остальные настройки удаляются "
 "всегда."
 
-#: includes/blogosphere.php:219 includes/blogosphere.php:220
+#: includes/blogosphere.php:218 includes/blogosphere.php:219
 msgid "From around the blogosphere"
 msgstr "Из блогосферы"
 
-#: includes/blogosphere.php:245
+#: includes/blogosphere.php:244
 msgid "Blogosphere navigation"
 msgstr "Навигация по блогосфере"
 
-#: includes/blogosphere.php:248
+#: includes/blogosphere.php:247
 msgid "&larr; Newer"
 msgstr "&larr; Более новые"
 
-#: includes/blogosphere.php:254
+#. translators: 1: current page, 2: total pages.
+#: includes/blogosphere.php:253
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr "Страница %1$d из %2$d"
 
-#: includes/blogosphere.php:259
+#: includes/blogosphere.php:258
 msgid "Older &rarr;"
 msgstr "Более старые &rarr;"
 
@@ -170,22 +168,56 @@ msgstr "Локальный сайт"
 msgid "A local author profile"
 msgstr "Профиль автора на локальном сайте"
 
-#: includes/rest.php:112
+#. translators: 1: source mention name, 2: user's display name, 3: target mention name
+#: includes/merge.php:125
+#, php-format
+msgid ""
+"%1$s is linked to the user %2$s. The link moves to %3$s, so later mentions "
+"of %2$s use it."
+msgstr ""
+"Упоминание %1$s связано с пользователем %2$s. Связь переносится на "
+"упоминание %3$s, и оно будет использоваться при последующих упоминаниях %2$s."
+
+#. translators: 1: source mention name, 2: user's display name, 3: target mention name
+#: includes/merge.php:128
+#, php-format
+msgid ""
+"%1$s is linked to the user %2$s. %3$s is linked to another user, so this "
+"link is dropped."
+msgstr ""
+"Упоминание %1$s связано с пользователем %2$s. Упоминание %3$s уже связано с "
+"другим пользователем, поэтому эта связь удаляется."
+
+#. translators: 1: user's display name, 2: target mention name
+#: includes/merge.php:187
+#, php-format
+msgid "The link to the user %1$s moved to %2$s."
+msgstr "Связь с пользователем %1$s перенесена на упоминание %2$s."
+
+#. translators: 1: user's display name, 2: target mention name
+#: includes/merge.php:190
+#, php-format
+msgid "The link to the user %1$s was dropped: %2$s is linked to another user."
+msgstr ""
+"Связь с пользователем %1$s удалена: упоминание %2$s связано с другим "
+"пользователем."
+
+#: includes/rest.php:124
 msgid "Invalid taxonomy."
 msgstr "Недопустимая таксономия."
 
-#: includes/rest.php:227
+#: includes/rest.php:242
 msgid "Invalid mention term."
 msgstr "Недопустимое упоминание (термин)."
 
-#: includes/taxonomies.php:48 assets/js/tcs-editor.js:651
-#: assets/js/tcs-editor.js:868
+#: includes/taxonomies.php:48 assets/js/tcsoc-editor.js:652
+#: assets/js/tcsoc-editor.js:869
 msgid "Hashtag"
 msgstr "Хештег"
 
 #: includes/taxonomies.php:50
 msgid "Search Hashtags"
-msgstr "Поиск в хештегах"
+msgstr "Найти хештеги"
 
 #: includes/taxonomies.php:51
 msgid "All Hashtags"
@@ -193,7 +225,7 @@ msgstr "Все хештеги"
 
 #: includes/taxonomies.php:52
 msgid "Edit Hashtag"
-msgstr "Редактировать хештег"
+msgstr "Изменить хештег"
 
 #: includes/taxonomies.php:53
 msgid "View Hashtag"
@@ -203,14 +235,14 @@ msgstr "Просмотреть хештег"
 msgid "No hashtags found."
 msgstr "Хештеги не найдены."
 
-#: includes/taxonomies.php:74 assets/js/tcs-editor.js:832
-#: assets/js/tcs-editor.js:873
+#: includes/taxonomies.php:74 assets/js/tcsoc-editor.js:833
+#: assets/js/tcsoc-editor.js:874
 msgid "Mention"
 msgstr "Упоминание"
 
 #: includes/taxonomies.php:76
 msgid "Search Mentions"
-msgstr "Поиск в упоминаниях"
+msgstr "Найти упоминания"
 
 #: includes/taxonomies.php:77
 msgid "All Mentions"
@@ -218,7 +250,7 @@ msgstr "Все упоминания"
 
 #: includes/taxonomies.php:78
 msgid "Edit Mention"
-msgstr "Редактировать упоминание"
+msgstr "Изменить упоминание"
 
 #: includes/taxonomies.php:79
 msgid "View Mention"
@@ -236,31 +268,31 @@ msgstr "Профили"
 msgid "Add profiles"
 msgstr "Добавить профили"
 
-#: termconnect-social.php:100
+#: termconnect-social.php:138
 msgid ""
-"TermConnect Social requires the TermConnect plugin to be installed "
-"and active."
+"TermConnect Social requires the TermConnect plugin to be installed and "
+"active."
 msgstr ""
-"TermConnect Social требует, чтобы плагин TermConnect был установлен "
-"и активен."
+"TermConnect Social требует, чтобы плагин TermConnect был установлен и "
+"активен."
 
-#: assets/js/tcs-editor.js:666
+#: assets/js/tcsoc-editor.js:667
 msgid "Link this hashtag to:"
 msgstr "Связать этот хештег с:"
 
-#: assets/js/tcs-editor.js:669
+#: assets/js/tcsoc-editor.js:670
 msgid "No networks enabled."
 msgstr "Нет включённых социальных сетей."
 
-#: assets/js/tcs-editor.js:671 assets/js/tcs-editor.js:856
+#: assets/js/tcsoc-editor.js:672 assets/js/tcsoc-editor.js:857
 msgid "Apply"
 msgstr "Сохранить"
 
-#: assets/js/tcs-editor.js:847
+#: assets/js/tcsoc-editor.js:848
 msgid "Link this mention to:"
 msgstr "Связать это упоминание с:"
 
-#: assets/js/tcs-editor.js:853
+#: assets/js/tcsoc-editor.js:854
 msgid ""
 "No profiles are configured for this mention yet. Add them on the mention’s "
 "edit screen."
@@ -268,10 +300,20 @@ msgstr ""
 "Для этого упоминания ещё не настроено ни одного профиля. Добавьте их на "
 "странице редактирования упоминания."
 
-#: assets/js/tcs-editor.js:927 assets/js/tcs-editor.js:965
-msgid "Create"
-msgstr "Создать"
+#. translators: %s: hashtag name, without the #
+#: assets/js/tcsoc-editor.js:929
+#, javascript-format
+msgid "Create #%s"
+msgstr "Создать #%s"
 
-#: assets/js/tcs-editor.js:967
-msgid "user"
-msgstr "пользователь"
+#. translators: %s: mention name, without the @
+#: assets/js/tcsoc-editor.js:968
+#, javascript-format
+msgid "Create @%s"
+msgstr "Создать @%s"
+
+#. translators: %s: name of a mention that is a site user, without the @
+#: assets/js/tcsoc-editor.js:973
+#, javascript-format
+msgid "@%s · user"
+msgstr "@%s · пользователь"

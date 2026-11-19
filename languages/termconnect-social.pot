@@ -1,14 +1,12 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Translation template for TermConnect Social.
+# This file is distributed under the same license as the TermConnect Social plugin (GPLv2 or later).
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: termconnect-social 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 11:25-0500\n"
+"POT-Creation-Date: 2026-11-29 20:30-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,148 +19,178 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin.php:43 includes/admin.php:44 includes/admin.php:131
+#: includes/admin.php:43 includes/admin.php:44 includes/admin.php:135
+#: includes/merge.php:140
 msgid "TermConnect Social"
 msgstr ""
 
-#: includes/admin.php:89 includes/admin.php:122
+#: includes/admin.php:89 includes/admin.php:126
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin.php:134
+#: includes/admin.php:138
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin.php:138
+#: includes/admin.php:142
 msgid "TermConnect is required and does not appear to be active."
 msgstr ""
 
-#: includes/admin.php:142
+#: includes/admin.php:146
 msgid ""
 "Enable the networks you want offered in the editor and shown on your posts, "
 "and drag to set their order. Hashtags and mentions are added to posts "
 "automatically from the inline tokens in your content."
 msgstr ""
 
-#: includes/admin.php:148 includes/term-columns.php:88
+#: includes/admin.php:152 includes/term-columns.php:88
 msgid "Networks"
 msgstr ""
 
-#: includes/admin.php:158 includes/taxonomies.php:47 includes/taxonomies.php:49
+#: includes/admin.php:162 includes/taxonomies.php:47 includes/taxonomies.php:49
 msgid "Hashtags"
 msgstr ""
 
-#: includes/admin.php:161 includes/taxonomies.php:73 includes/taxonomies.php:75
+#: includes/admin.php:165 includes/taxonomies.php:73 includes/taxonomies.php:75
 msgid "Mentions"
 msgstr ""
 
-#: includes/admin.php:165
+#: includes/admin.php:169
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/admin.php:176
+#: includes/admin.php:180
 msgid "peer aggregation (no external link)"
 msgstr ""
 
-#: includes/admin.php:184
+#: includes/admin.php:188
 msgid "Display"
 msgstr ""
 
-#: includes/admin.php:187 includes/networks.php:56
+#: includes/admin.php:191 includes/networks.php:59
 msgid "Blogosphere"
 msgstr ""
 
-#: includes/admin.php:191
+#: includes/admin.php:195
 msgid "Automatically append the Blogosphere section to hashtag archives."
 msgstr ""
 
-#: includes/admin.php:194
+#: includes/admin.php:198
 msgid ""
-"When off, place it manually with the [social_blogosphere] shortcode "
+"When off, place it manually with the [tcsoc_blogosphere] shortcode "
 "(recommended for block themes). Requires the Blogosphere network to be "
 "enabled above and WordPress peer sites configured in TermConnect."
 msgstr ""
 
-#: includes/admin.php:199
+#: includes/admin.php:203
 msgid "Tokens with no enabled links"
 msgstr ""
 
-#: includes/admin.php:201
+#: includes/admin.php:205
 msgid "Link to the local archive"
 msgstr ""
 
-#: includes/admin.php:202
+#: includes/admin.php:206
 msgid "Render as plain text (no link)"
 msgstr ""
 
-#: includes/admin.php:203
+#: includes/admin.php:207
 msgid ""
 "Applies to both hashtags and mentions whose networks resolve to no links."
 msgstr ""
 
-#: includes/admin.php:208
+#: includes/admin.php:212
 msgid "Uninstall"
 msgstr ""
 
-#: includes/admin.php:211
+#: includes/admin.php:215
 msgid "Delete data on uninstall"
 msgstr ""
 
-#: includes/admin.php:215
+#: includes/admin.php:219
 msgid ""
 "Delete mention handles and their links to local users when the plugin is "
 "deleted."
 msgstr ""
 
-#: includes/admin.php:218
+#: includes/admin.php:222
 msgid ""
 "When off, they are kept if you reinstall. Hashtag and mention terms are kept "
 "either way, and other settings are always removed."
 msgstr ""
 
-#: includes/blogosphere.php:219 includes/blogosphere.php:220
+#: includes/blogosphere.php:220 includes/blogosphere.php:221
 msgid "From around the blogosphere"
 msgstr ""
 
-#: includes/blogosphere.php:245
+#: includes/blogosphere.php:246
 msgid "Blogosphere navigation"
 msgstr ""
 
-#: includes/blogosphere.php:248
+#: includes/blogosphere.php:249
 msgid "&larr; Newer"
 msgstr ""
 
-#: includes/blogosphere.php:254
+#. translators: 1: current page, 2: total pages.
+#: includes/blogosphere.php:255
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: includes/blogosphere.php:259
+#: includes/blogosphere.php:260
 msgid "Older &rarr;"
 msgstr ""
 
-#: includes/link-types.php:135
+#: includes/link-types.php:144
 msgid "Social network"
 msgstr ""
 
-#: includes/link-types.php:151
+#: includes/link-types.php:160
 msgid "Local site"
 msgstr ""
 
-#: includes/link-types.php:153
+#: includes/link-types.php:162
 msgid "A local author profile"
 msgstr ""
 
-#: includes/rest.php:112
+#. translators: 1: source mention name, 2: user's display name, 3: target mention name
+#: includes/merge.php:125
+#, php-format
+msgid ""
+"%1$s is linked to the user %2$s. The link moves to %3$s, so later mentions "
+"of %2$s use it."
+msgstr ""
+
+#. translators: 1: source mention name, 2: user's display name, 3: target mention name
+#: includes/merge.php:128
+#, php-format
+msgid ""
+"%1$s is linked to the user %2$s. %3$s is linked to another user, so this "
+"link is dropped."
+msgstr ""
+
+#. translators: 1: user's display name, 2: target mention name
+#: includes/merge.php:187
+#, php-format
+msgid "The link to the user %1$s moved to %2$s."
+msgstr ""
+
+#. translators: 1: user's display name, 2: target mention name
+#: includes/merge.php:190
+#, php-format
+msgid "The link to the user %1$s was dropped: %2$s is linked to another user."
+msgstr ""
+
+#: includes/rest.php:123
 msgid "Invalid taxonomy."
 msgstr ""
 
-#: includes/rest.php:227
+#: includes/rest.php:241
 msgid "Invalid mention term."
 msgstr ""
 
-#: includes/taxonomies.php:48 assets/js/tcs-editor.js:651
-#: assets/js/tcs-editor.js:868
+#: includes/taxonomies.php:48 assets/js/tcsoc-editor.js:662
+#: assets/js/tcsoc-editor.js:874
 msgid "Hashtag"
 msgstr ""
 
@@ -186,8 +214,8 @@ msgstr ""
 msgid "No hashtags found."
 msgstr ""
 
-#: includes/taxonomies.php:74 assets/js/tcs-editor.js:832
-#: assets/js/tcs-editor.js:873
+#: includes/taxonomies.php:74 assets/js/tcsoc-editor.js:838
+#: assets/js/tcsoc-editor.js:879
 msgid "Mention"
 msgstr ""
 
@@ -219,38 +247,48 @@ msgstr ""
 msgid "Add profiles"
 msgstr ""
 
-#: termconnect-social.php:100
+#: termconnect-social.php:137
 msgid ""
 "TermConnect Social requires the TermConnect plugin to be installed and "
 "active."
 msgstr ""
 
-#: assets/js/tcs-editor.js:666
+#: assets/js/tcsoc-editor.js:677
 msgid "Link this hashtag to:"
 msgstr ""
 
-#: assets/js/tcs-editor.js:669
+#: assets/js/tcsoc-editor.js:680
 msgid "No networks enabled."
 msgstr ""
 
-#: assets/js/tcs-editor.js:671 assets/js/tcs-editor.js:856
+#: assets/js/tcsoc-editor.js:682 assets/js/tcsoc-editor.js:862
 msgid "Apply"
 msgstr ""
 
-#: assets/js/tcs-editor.js:847
+#: assets/js/tcsoc-editor.js:853
 msgid "Link this mention to:"
 msgstr ""
 
-#: assets/js/tcs-editor.js:853
+#: assets/js/tcsoc-editor.js:859
 msgid ""
 "No profiles are configured for this mention yet. Add them on the mention’s "
 "edit screen."
 msgstr ""
 
-#: assets/js/tcs-editor.js:927 assets/js/tcs-editor.js:965
-msgid "Create"
+#. translators: %s: hashtag name, without the #
+#: assets/js/tcsoc-editor.js:934
+#, javascript-format
+msgid "Create #%s"
 msgstr ""
 
-#: assets/js/tcs-editor.js:967
-msgid "user"
+#. translators: %s: mention name, without the @
+#: assets/js/tcsoc-editor.js:973
+#, javascript-format
+msgid "Create @%s"
+msgstr ""
+
+#. translators: %s: name of a mention that is a site user, without the @
+#: assets/js/tcsoc-editor.js:978
+#, javascript-format
+msgid "@%s · user"
 msgstr ""

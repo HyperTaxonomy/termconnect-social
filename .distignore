@@ -27,7 +27,9 @@ package-lock.json
 /release
 /tests
 phpcs.xml
+phpcs.xml.dist
 CLAUDE.md
+/graphify-out
 
 # Editor / OS cruft
 /.vscode

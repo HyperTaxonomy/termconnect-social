@@ -1,6 +1,5 @@
-=== TermConnect Social – Hashtags & Mentions – inline #hashtags and @mentions as taxonomy terms, linked to the social networks you choose ===
+=== TermConnect Social – Hashtags & Mentions ===
 Contributors: eugenevv
-Author: Eugene Weinstein
 Tags: hashtags, mentions, social, taxonomy, fediverse
 Requires at least: 6.6
 Tested up to: 7.1
@@ -55,7 +54,7 @@ On the mention term's edit screen (Posts → Mentions → edit a term → Extern
 
 = How do I place the Blogosphere list? =
 
-It auto-appends to hashtag archives when enabled. For precise placement (especially in block themes) use the `[social_blogosphere]` shortcode.
+It auto-appends to hashtag archives when enabled. For precise placement (especially in block themes) use the `[tcsoc_blogosphere]` shortcode.
 
 = What happens to my data if I delete the plugin? =
 
@@ -68,7 +67,7 @@ TermConnect Social contacts outside services only through TermConnect, from the 
 * **Profile search for mentions.** When an editor types a handle in a mention term's External Links field, the typed text is sent to the network's public profile search to suggest matching accounts. This is only for networks the site owner has enabled, and only while an editor is typing.
   * GitHub (api.github.com): [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
   * Bluesky (public.api.bsky.app): [Terms of Service](https://bsky.social/about/support/tos), [Privacy Policy](https://bsky.social/about/support/privacy-policy)
-* **Blogosphere.** When the Blogosphere network is enabled, a hashtag archive requests posts with that hashtag from the WordPress peer sites the site owner has set up in TermConnect. Requests contain the hashtag being looked up. These are sites the site owner chooses, so their own terms and privacy policies apply.
+* **Blogosphere.** When the Blogosphere network is enabled, a hashtag archive requests posts with that hashtag from the WordPress peer sites the site owner has set up in TermConnect. Requests contain the hashtag being looked up. The section shows each post's thumbnail, which the visitor's browser loads from that peer site. These are sites the site owner chooses, so their own terms and privacy policies apply.
 
 Links to social networks in posts are ordinary links: nothing is sent to a network unless a visitor follows one.
 

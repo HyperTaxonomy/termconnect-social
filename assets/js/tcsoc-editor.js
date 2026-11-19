@@ -9,8 +9,8 @@
  *    hashtag links to, and which of a mention's configured profiles to show.
  *    (Mention handles themselves are configured on the term's edit screen.)
  *
- * Tokens are anchors carrying data-tcs-tax / data-tcs-term / data-tcs-name /
- * data-tcs-networks. The server reconciles a post's terms from these on save and
+ * Tokens are anchors carrying data-tcsoc-tax / data-tcsoc-term / data-tcsoc-name /
+ * data-tcsoc-networks. The server reconciles a post's terms from these on save and
  * renders the network links/badges on the front end.
  */
 ( function ( wp ) {
@@ -38,10 +38,11 @@
 	var Button = wp.components.Button;
 	var Spinner = wp.components.Spinner;
 	var __ = wp.i18n.__;
+	var sprintf = wp.i18n.sprintf;
 	var apiFetch = wp.apiFetch;
 	var addFilter = wp.hooks.addFilter;
 
-	var data = window.TCSEditor || {};
+	var data = window.tcsocEditor || {};
 	var NETWORKS = data.networks || [];
 
 	var HASHTAG_FORMAT = 'termconnect-social/hashtag';
@@ -52,14 +53,14 @@
 	// iframe, where a raw window selection would not).
 	var TOKEN_ATTRIBUTES = {
 		url: 'href',
-		tax: 'data-tcs-tax',
-		termId: 'data-tcs-term',
-		name: 'data-tcs-name',
-		networks: 'data-tcs-networks',
-		userId: 'data-tcs-user-id',
+		tax: 'data-tcsoc-tax',
+		termId: 'data-tcsoc-term',
+		name: 'data-tcsoc-name',
+		networks: 'data-tcsoc-networks',
+		userId: 'data-tcsoc-user-id',
 	};
-	var HASHTAG_SETTINGS = { tagName: 'a', className: 'tcs-hashtag', attributes: TOKEN_ATTRIBUTES };
-	var MENTION_SETTINGS = { tagName: 'a', className: 'tcs-mention', attributes: TOKEN_ATTRIBUTES };
+	var HASHTAG_SETTINGS = { tagName: 'a', className: 'tcsoc-hashtag', attributes: TOKEN_ATTRIBUTES };
+	var MENTION_SETTINGS = { tagName: 'a', className: 'tcsoc-mention', attributes: TOKEN_ATTRIBUTES };
 
 	// Resolve a Popover anchor at the active token. useAnchor is a hook, so it is
 	// always called when available (the availability is constant per environment);
@@ -106,7 +107,7 @@
 		var style = ( n && n.color ) ? { color: n.color } : undefined;
 		if ( n && n.svg ) {
 			return el( 'span', {
-				className: 'tcs-icon',
+				className: 'tcsoc-icon',
 				style: style,
 				'aria-hidden': 'true',
 				dangerouslySetInnerHTML: { __html: n.svg },
@@ -123,18 +124,18 @@
 	// (a handle/"handle (Name)"/"Name @ Site" for mentions, the network name for
 	// hashtags). Clicking the icon/text toggles too.
 	function netCheckRow( n, checked, onToggle ) {
-		return el( 'div', { key: n.slug, className: 'tcs-net-row' },
+		return el( 'div', { key: n.slug, className: 'tcsoc-net-row' },
 			el( CheckboxControl, {
 				label: '',
 				checked: checked,
 				onChange: function ( c ) { onToggle( c ); },
 			} ),
 			el( 'span', {
-				className: 'tcs-net-click',
+				className: 'tcsoc-net-click',
 				onClick: function () { onToggle( ! checked ); },
 			},
 				netIconEl( n ),
-				el( 'span', { className: 'tcs-net-text' }, n.label )
+				el( 'span', { className: 'tcsoc-net-text' }, n.label )
 			)
 		);
 	}
@@ -142,6 +143,15 @@
 	// ---------------------------------------------------------------------
 	// Data helpers
 	// ---------------------------------------------------------------------
+
+	// WordPress stores non-Latin slugs percent-encoded (%d1%85...); show and compare them decoded.
+	function decodeSlug( slug ) {
+		try {
+			return decodeURIComponent( slug || '' );
+		} catch ( e ) {
+			return slug || '';
+		}
+	}
 
 	function networksFor( tax ) {
 		return NETWORKS.filter( function ( n ) {
@@ -151,11 +161,12 @@
 
 	function api( path, opts ) {
 		opts = opts || {};
+		// A REST path, not a URL: apiFetch builds the request for the site's permalink
+		// setting (with Plain permalinks the route goes in ?rest_route=) and adds the nonce.
 		return apiFetch( {
-			url: data.rest + path,
+			path: '/termconnect-social/v1/' + path,
 			method: opts.method || 'GET',
 			data: opts.data,
-			headers: { 'X-WP-Nonce': data.nonce },
 		} );
 	}
 
@@ -654,7 +665,7 @@
 				onClick: onButton,
 			} ),
 			open ? el( Popover, {
-				className: 'tcs-popover',
+				className: 'tcsoc-popover',
 				anchor: anchor,
 				placement: 'bottom-start',
 				// Don't move focus into the panel on open (it auto-opens when the caret
@@ -662,12 +673,12 @@
 				focusOnMount: false,
 				onClose: closePopover,
 			},
-				el( 'div', { className: 'tcs-popover__inner' },
+				el( 'div', { className: 'tcsoc-popover__inner' },
 					el( 'strong', null, __( 'Link this hashtag to:', 'termconnect-social' ) ),
 					nets.length ? nets.map( function ( n ) {
 						return netCheckRow( n, selected.indexOf( n.slug ) >= 0, function ( c ) { toggle( n.slug, c ); } );
 					} ) : el( 'p', null, __( 'No networks enabled.', 'termconnect-social' ) ),
-					isStaging ? el( 'div', { className: 'tcs-popover__actions', style: { marginTop: '10px', textAlign: 'right' } },
+					isStaging ? el( 'div', { className: 'tcsoc-popover__actions', style: { marginTop: '10px', textAlign: 'right' } },
 						el( Button, { variant: 'primary', onClick: commitStage }, __( 'Apply', 'termconnect-social' ) )
 					) : null
 				)
@@ -701,9 +712,6 @@
 		var netState = useState( null );
 		var netList = netState[ 0 ];
 		var setNetList = netState[ 1 ];
-		var tidState = useState( attrs.termId ? parseInt( attrs.termId, 10 ) : 0 );
-		var tid = tidState[ 0 ];
-		var setTid = tidState[ 1 ];
 
 		var nets = networksFor( 'mention' );
 
@@ -747,9 +755,8 @@
 			}
 			setNetList( null );
 			var name = tokenName();
-			// Resolve from the CURRENT token's attributes, not the (possibly stale)
-			// tid state — the caret may have moved to a different mention token
-			// without this format component remounting.
+			// Resolve from the CURRENT token's attributes: the caret may have moved to a
+			// different mention token without this format component remounting.
 			var attrId = attrs.termId ? parseInt( attrs.termId, 10 ) : 0;
 			var idPromise;
 			if ( attrId > 0 ) {
@@ -768,7 +775,6 @@
 				if ( ! id ) {
 					return [];
 				}
-				setTid( id );
 				writeTermId( id );
 				return getHandles( id );
 			} ).then( function ( handles ) {
@@ -835,7 +841,7 @@
 				onClick: onButton,
 			} ),
 			open ? el( Popover, {
-				className: 'tcs-popover',
+				className: 'tcsoc-popover',
 				anchor: anchor,
 				placement: 'bottom-start',
 				// Don't move focus into the panel on open (it auto-opens when the caret
@@ -843,16 +849,16 @@
 				focusOnMount: false,
 				onClose: closePopover,
 			},
-				el( 'div', { className: 'tcs-popover__inner' },
+				el( 'div', { className: 'tcsoc-popover__inner' },
 					el( 'strong', null, __( 'Link this mention to:', 'termconnect-social' ) ),
 					( null === netList ) ? el( Spinner ) : null,
 					( netList && netList.length ) ? netList.map( function ( n ) {
 						return netCheckRow( n, selected.indexOf( n.slug ) >= 0, function ( c ) { toggle( n.slug, c ); } );
 					} ) : null,
-					( netList && ! netList.length ) ? el( 'p', { className: 'tcs-popover__hint' },
+					( netList && ! netList.length ) ? el( 'p', { className: 'tcsoc-popover__hint' },
 						__( 'No profiles are configured for this mention yet. Add them on the mention’s edit screen.', 'termconnect-social' )
 					) : null,
-					isStaging ? el( 'div', { className: 'tcs-popover__actions', style: { marginTop: '10px', textAlign: 'right' } },
+					isStaging ? el( 'div', { className: 'tcsoc-popover__actions', style: { marginTop: '10px', textAlign: 'right' } },
 						el( Button, { variant: 'primary', onClick: commitStage }, __( 'Apply', 'termconnect-social' ) )
 					) : null
 				)
@@ -881,40 +887,40 @@
 	function hashtagElement( opt ) {
 		var display = '#' + ( opt.slug || opt.name );
 		return el( 'a', {
-			className: 'tcs-hashtag',
+			className: 'tcsoc-hashtag',
 			href: opt.url || '#',
-			'data-tcs-tax': 'hashtag',
-			'data-tcs-term': opt.id ? String( opt.id ) : '',
-			'data-tcs-name': opt.id ? '' : opt.name,
-			'data-tcs-networks': '*',
+			'data-tcsoc-tax': 'hashtag',
+			'data-tcsoc-term': opt.id ? String( opt.id ) : '',
+			'data-tcsoc-name': opt.id ? '' : opt.name,
+			'data-tcsoc-networks': '*',
 		}, display );
 	}
 
 	function mentionElement( opt ) {
 		var display = '@' + ( opt.name || opt.slug );
 		return el( 'a', {
-			className: 'tcs-mention',
+			className: 'tcsoc-mention',
 			href: opt.url || '#',
-			'data-tcs-tax': 'mention',
-			'data-tcs-term': opt.id ? String( opt.id ) : '',
-			'data-tcs-name': opt.id ? '' : ( opt.name || opt.slug ),
-			'data-tcs-networks': '*',
+			'data-tcsoc-tax': 'mention',
+			'data-tcsoc-term': opt.id ? String( opt.id ) : '',
+			'data-tcsoc-name': opt.id ? '' : ( opt.name || opt.slug ),
+			'data-tcsoc-networks': '*',
 			// Carries the WordPress user ID for a local-user result (see
 			// mentionCompleter() below), so the server can resolve/create the term by
 			// that identity instead of by display-name text alone.
-			'data-tcs-user-id': opt.userId ? String( opt.userId ) : '',
+			'data-tcsoc-user-id': opt.userId ? String( opt.userId ) : '',
 		}, display );
 	}
 
 	function hashtagCompleter() {
 		return {
 			name: 'termconnect-social/hashtag',
-			className: 'tcs-autocompleter',
+			className: 'tcsoc-autocompleter',
 			triggerPrefix: '#',
 			options: function ( query ) {
 				return searchTerms( 'hashtag', query ).then( function ( terms ) {
 					var opts = ( terms || [] ).map( function ( t ) {
-						return { id: t.id, name: t.name, slug: t.slug, url: t.url };
+						return { id: t.id, name: t.name, slug: decodeSlug( t.slug ), url: t.url };
 					} );
 					if ( query && ! opts.some( function ( o ) { return o.slug === query.toLowerCase(); } ) ) {
 						opts.push( { id: 0, name: query, slug: '', url: '', isCreate: true } );
@@ -924,7 +930,8 @@
 			},
 			getOptionLabel: function ( opt ) {
 				return opt.isCreate
-					? el( 'span', null, __( 'Create', 'termconnect-social' ) + ' #' + opt.name )
+					/* translators: %s: hashtag name, without the # */
+					? el( 'span', null, sprintf( __( 'Create #%s', 'termconnect-social' ), opt.name ) )
 					: el( 'span', null, '#' + ( opt.slug || opt.name ) );
 			},
 			getOptionKeywords: function ( opt ) { return [ opt.name, opt.slug ]; },
@@ -936,7 +943,7 @@
 	function mentionCompleter() {
 		return {
 			name: 'termconnect-social/mention',
-			className: 'tcs-autocompleter',
+			className: 'tcsoc-autocompleter',
 			triggerPrefix: '@',
 			options: function ( query ) {
 				// One @ list combining our mention terms and local site users.
@@ -945,13 +952,13 @@
 					searchUsers( query ),
 				] ).then( function ( res ) {
 					var terms = ( res[ 0 ] || [] ).map( function ( t ) {
-						return { id: t.id, name: t.name, slug: t.slug, url: t.url };
+						return { id: t.id, name: t.name, slug: decodeSlug( t.slug ), url: t.url };
 					} );
 					var users = ( res[ 1 ] || [] ).map( function ( u ) {
 						// id is the (not yet created) term's id, which doesn't exist yet for a
 						// local-user result — userId carries the real WP user id instead, so
 						// the server can tie the new term to that person (see mentionElement()).
-						return { id: 0, name: u.name, slug: u.slug, url: u.url, isUser: true, userId: u.id };
+						return { id: 0, name: u.name, slug: decodeSlug( u.slug ), url: u.url, isUser: true, userId: u.id };
 					} );
 					var opts = terms.concat( users );
 					if ( query && ! opts.length ) {
@@ -962,10 +969,14 @@
 			},
 			getOptionLabel: function ( opt ) {
 				if ( opt.isCreate ) {
-					return el( 'span', null, __( 'Create', 'termconnect-social' ) + ' @' + opt.name );
+					/* translators: %s: mention name, without the @ */
+					return el( 'span', null, sprintf( __( 'Create @%s', 'termconnect-social' ), opt.name ) );
 				}
-				var suffix = opt.isUser ? ' · ' + __( 'user', 'termconnect-social' ) : '';
-				return el( 'span', null, '@' + ( opt.name || opt.slug ) + suffix );
+				var label = opt.name || opt.slug;
+				return el( 'span', null, opt.isUser
+					/* translators: %s: name of a mention that is a site user, without the @ */
+					? sprintf( __( '@%s · user', 'termconnect-social' ), label )
+					: '@' + label );
 			},
 			getOptionKeywords: function ( opt ) { return [ opt.name, opt.slug ]; },
 			getOptionCompletion: function ( opt ) { return mentionElement( opt ); },
